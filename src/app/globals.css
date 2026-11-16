@@ -1,0 +1,396 @@
+:root {
+  --navy: #1d1a4e;
+  --navy-deep: #110f30;
+  --gold: #c9a227;
+  --gold-soft: #e2c56b;
+  --gold-dark: #9c7a14;
+  --ivory: #f7f1e3;
+  --ink: #1b1a2b;
+  --muted: #5b5670;
+  --crimson: #7a1f2b;
+  --radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ivory);
+  font-family: var(--font-body), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  background-color: var(--navy-deep);
+  background-image:
+    linear-gradient(180deg, rgba(17, 15, 48, 0.72) 0%, rgba(17, 15, 48, 0.9) 45%, var(--navy-deep) 100%),
+    var(--campus);
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--gold-soft);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 16px 80px;
+}
+
+/* Masthead */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding-bottom: 32px;
+}
+
+.masthead h1 {
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+
+.masthead .class-of {
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.motto {
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--gold-soft);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(420px, 100%);
+  color: var(--gold);
+}
+
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  height: 4px;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-display), serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav a {
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--gold);
+}
+
+/* Yearbook grid */
+.count {
+  text-align: center;
+  color: var(--muted);
+  color: rgba(247, 241, 227, 0.7);
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 10px 10px 16px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+  outline: 1px solid var(--gold);
+  outline-offset: -5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  background: var(--navy);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--gold-soft);
+  font-style: italic;
+  padding: 16px;
+}
+
+.portrait.empty img {
+  width: 72px;
+  height: 72px;
+  opacity: 0.85;
+}
+
+.portrait.empty a {
+  font-size: 0.95rem;
+}
+
+.card h2 {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+
+.card p {
+  margin-top: 4px;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Panels (submit / admin) */
+.panel {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 32px 24px;
+  border-radius: var(--radius);
+  outline: 1px solid var(--gold);
+  outline-offset: -6px;
+}
+
+.panel.wide {
+  max-width: 1100px;
+}
+
+.panel h2 {
+  color: var(--navy);
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.panel .lead {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.form select,
+.form input {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  border: 1px solid #c8bfa5;
+  border-radius: var(--radius);
+  background: #fffdf7;
+  color: var(--ink);
+}
+
+.button {
+  font-family: var(--font-display), serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border: 1px solid var(--gold-dark);
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--gold-soft);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--navy-deep);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--navy);
+}
+
+.button.danger {
+  background: transparent;
+  color: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.notice {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--gold);
+  background: #fbf3d6;
+}
+
+.notice.error {
+  border-color: var(--crimson);
+  background: #f8e3e3;
+  color: var(--crimson);
+}
+
+/* Admin */
+.student-group {
+  border-top: 1px solid #d9cfb4;
+  padding: 20px 0;
+}
+
+.student-group h3 {
+  color: var(--navy);
+  font-size: 1.4rem;
+}
+
+.student-group .meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.subs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.sub {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.sub .portrait {
+  border-width: 3px;
+}
+
+.sub.approved .portrait {
+  border-color: #2f7d3a;
+}
+
+.sub.rejected {
+  opacity: 0.5;
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.badge.approved {
+  color: #2f7d3a;
+}
+
+.badge.pending {
+  color: var(--gold-dark);
+}
+
+.badge.rejected {
+  color: var(--crimson);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions .button {
+  font-size: 0.85rem;
+  padding: 6px 10px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .card h2 {
+    font-size: 0.95rem;
+  }
+  .card p {
+    font-size: 0.85rem;
+  }
+}

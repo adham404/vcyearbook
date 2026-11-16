@@ -1,0 +1,34 @@
+{
+  "name": "vcyearbook",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "emulators": "firebase emulators:start --only firestore",
+    "upload:originals": "node --env-file=.env.local scripts/upload-originals.mjs",
+    "check:approvals": "tsx --conditions=react-server --env-file=.env.local scripts/check-approval-flow.mts"
+  },
+  "dependencies": {
+    "@imagekit/javascript": "^5.5.1",
+    "@imagekit/next": "^2.1.6",
+    "@imagekit/nodejs": "^7.15.0",
+    "firebase-admin": "^14.5.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "firebase-tools": "^15.36.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}
