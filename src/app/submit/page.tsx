@@ -5,6 +5,10 @@ import { SubmitForm } from "./SubmitForm";
 
 export const metadata: Metadata = { title: "Submit a photo · VC Class of 2019" };
 
+// The upload Server Action POSTs to this URL; Firebase Hosting serves static pages itself and
+// never forwards those POSTs to the function, so this page must be server-rendered.
+export const dynamic = "force-dynamic";
+
 export default function SubmitPage() {
   return (
     <main className="page">

@@ -24,7 +24,7 @@ Firestore is only accessed server-side with `firebase-admin`; `firestore.rules` 
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and fill in:
+Copy `.env.example` to `.env.local` and fill in the first four; put the emulator vars in `.env.development.local`:
 
 | Variable | Purpose |
 | --- | --- |
@@ -32,7 +32,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | `IMAGEKIT_PRIVATE_KEY` | ImageKit private key, server-only, used for uploads |
 | `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT` | e.g. `https://ik.imagekit.io/<your_id>` |
 | `ADMIN_PASSWORD` | Password for `/admin` |
-| `FIRESTORE_EMULATOR_HOST`, `GCLOUD_PROJECT` | Local only: point `firebase-admin` at the emulator |
+| `FIRESTORE_EMULATOR_HOST`, `GCLOUD_PROJECT` | Local only, in `.env.development.local` (never `.env.local`, which production also loads): point `firebase-admin` at the emulator |
 
 Never commit `.env.local`.
 
@@ -49,7 +49,7 @@ npm run dev                                     # terminal 2: http://localhost:3
 
 `npm run check:approvals` runs a quick check of the approve/replace/reject logic against the emulator.
 
-To run locally against the real Firestore instead, remove `FIRESTORE_EMULATOR_HOST` and provide
+To run locally against the real Firestore instead, remove `.env.development.local` and provide
 Application Default Credentials (`gcloud auth application-default login`).
 
 ### Re-uploading the original photos
@@ -61,9 +61,14 @@ fixed file names (it overwrites). It's only needed if the ImageKit library is re
 
 The project must be on the Blaze plan (server-side rendering runs as a Cloud Function).
 
-1. Set the env vars for production: put `IMAGEKIT_*`, `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT` and `ADMIN_PASSWORD`
-   in `.env.production` (git-ignored) or in `.env.local`. The Firebase CLI bundles them into the function.
-2. `npx firebase deploy --only hosting,firestore:rules`
+1. Keep `IMAGEKIT_*`, `NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT` and `ADMIN_PASSWORD` in `.env.local`. The Firebase CLI copies
+   every `.env*` file into the function and Next.js loads `.env.local` at runtime. That is why the emulator vars must
+   stay in `.env.development.local`.
+2. `npm run deploy` (Hosting + the SSR Cloud Function). Firestore rules: `npx firebase deploy --only firestore`.
+
+   `npm run deploy` sets `IS_WEBPACK_TEST=1` so that Firebase's `next build` uses webpack. Turbopack builds
+   reference `firebase-admin` through a hashed symlink in `.next/node_modules`, which Firebase's function upload
+   drops, so production would fail with `Cannot find package 'firebase-admin-<hash>'`.
 
 Notes:
 - Firebase Hosting only forwards a cookie named `__session` to the backend, so the admin session uses that name.

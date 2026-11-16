@@ -9,13 +9,14 @@
     "lint": "eslint",
     "emulators": "firebase emulators:start --only firestore",
     "upload:originals": "node --env-file=.env.local scripts/upload-originals.mjs",
-    "check:approvals": "tsx --conditions=react-server --env-file=.env.local scripts/check-approval-flow.mts"
+    "check:approvals": "tsx --conditions=react-server --env-file=.env.local --env-file=.env.development.local scripts/check-approval-flow.mts",
+    "deploy": "IS_WEBPACK_TEST=1 firebase deploy --only hosting"
   },
   "dependencies": {
     "@imagekit/javascript": "^5.5.1",
     "@imagekit/next": "^2.1.6",
     "@imagekit/nodejs": "^7.15.0",
-    "firebase-admin": "^14.5.1",
+    "firebase-admin": "^13.10.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
